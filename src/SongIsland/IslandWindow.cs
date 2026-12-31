@@ -535,7 +535,7 @@ namespace SongIsland
             pill.Width = w + 2 * f; pill.Height = h;
             content.Margin = new Thickness(f, 0, f, 0);
             shapeFill.Data = MakeShape(w, h, r, f, rt, true);
-            shapeLine.Data = MakeShape(w, h, r, f, rt, false);
+            shapeLine.Data = design == 0 ? null : MakeShape(w, h, r, f, rt, false);     // Notch has no outline
 
             double c = Clamp01(sCard.X), t = Clamp01(sText.X);
             card.Opacity = c;

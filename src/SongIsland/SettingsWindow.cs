@@ -243,7 +243,7 @@ namespace SongIsland
             {
                 Data = IslandWindow.MakeShape(w, h, r, f, rt, true),
                 Fill = Brushes.Black,
-                Stroke = new SolidColorBrush(Color.FromArgb(0x55, 255, 255, 255)), StrokeThickness = 0.8,
+                Stroke = design == 0 ? null : new SolidColorBrush(Color.FromArgb(0x55, 255, 255, 255)), StrokeThickness = 0.8,
             };
             Canvas.SetLeft(shape, (cw - (w + 2 * f)) / 2); Canvas.SetTop(shape, gap);
             screen.Children.Add(shape);

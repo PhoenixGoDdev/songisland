@@ -40,17 +40,11 @@ SongIsland puts a permanent, quiet version of that island at the top of your scr
 
 ## Install
 
-There is no installer yet, so for now you build it once. It takes a minute and needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):
+1. Download `SongIsland-Setup-x.y.z.exe` from the [latest release](https://github.com/PhoenixGoDdev/songisland/releases/latest).
+2. Run it. It installs for your user only, so it does not ask for administrator rights, and you do not need .NET.
+3. Choose whether SongIsland should start when you sign in to Windows. You can change this later with **Start with Windows** in Settings.
 
-```powershell
-git clone https://github.com/PhoenixGoDdev/songisland
-cd songisland
-powershell -ExecutionPolicy Bypass -File scripts\build.ps1
-```
-
-That gives you `artifacts\publish\SongIsland.exe`, a single file of about 25 MB. Run it and a small icon appears in your tray. After that you only need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) to run it, not the SDK.
-
-Open Settings from the tray icon and turn on Start with Windows if you want it to launch at sign-in.
+The setup file is not code-signed, so Windows SmartScreen may warn you. Choose **More info**, then **Run anyway**. To remove SongIsland, use Apps in Windows Settings.
 
 I built and tested it on Windows 10. Windows 11 should behave the same, but I have not tried it there.
 
@@ -156,6 +150,8 @@ cd songisland
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
+That needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and gives you `artifacts\publish\SongIsland.exe`, which needs the .NET 10 Desktop Runtime to run. To build the setup program, install [Inno Setup 6](https://jrsoftware.org/isdl.php) and run `scripts\build-installer.ps1`.
+
 To run from source instead: `dotnet run --project src\SongIsland`.
 
 <details>
@@ -163,7 +159,8 @@ To run from source instead: `dotnet run --project src\SongIsland`.
 
 ```
 src/SongIsland/   the app (C#, WPF, and a little WinForms for the tray icon)
-scripts/          build.ps1 publishes a single-file exe
+scripts/          build.ps1 publishes a single-file exe, build-installer.ps1 builds the setup
+installer/        the Inno Setup script
 tools/            make-icon.ps1, make-banner.ps1, make-screenshots.ps1
 assets/           icon, logo, banner
 docs/img/         the pictures in this README
@@ -183,7 +180,6 @@ Switches, mostly for trying things out: `--demo` runs with a pretend song, `--st
 
 ## Ideas I have not built
 
-- An installer, so you do not have to build it.
 - A real frosted blur behind the island.
 - Scrolling long song titles instead of cutting them off.
 - A size option, and more designs.
