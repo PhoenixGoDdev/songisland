@@ -32,7 +32,7 @@ SongIsland puts a permanent, quiet version of that island at the top of your scr
 
 - Reads what is playing from the media controls Windows already has, so there is no login and no account. Spotify and Apple Music work out of the box.
 - Rests as a small pill with the album cover and an animated equalizer.
-- Slides open for a few seconds when a new song starts, so you see the title and artist.
+- Slides open for a few seconds when a new song starts, so you see the title and artist. You can also keep the name showing all the time, or never show it.
 - Opens into a card when you hover over it: previous, play or pause, next, a progress bar you can click to jump around, and the time.
 - Hides when you pause, and comes back when you press play.
 - Moves to another monitor when you drag it there, and remembers where you left it.
@@ -88,7 +88,7 @@ Right-click the tray icon and choose Settings, or start SongIsland a second time
 
 What is in there:
 
-- The design, translucency on or off and how strong, the background, album colors, and whether the song name slides out when a new song starts.
+- The design, translucency on or off and how strong, the background, album colors, and when the song name shows: never, when a new song starts, or always.
 - Which apps to show: Spotify, Apple Music, browsers, and other media apps. Spotify and Apple Music are on, the other two are off.
 - How long to wait before hiding after a pause (never, 5 seconds, 30 seconds, 2 minutes), whether to hide for full-screen apps, which display the island lives on, the shortcut, and Start with Windows.
 

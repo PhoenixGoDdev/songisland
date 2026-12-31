@@ -17,6 +17,7 @@ namespace SongIsland
         public static int Background = 0;
         public static bool AccentFromArt = true;
         public static bool PeekOnSong = true;
+        public static bool AlwaysShowName = false;
 
         // ---- what to show
         public static bool SrcSpotify = true;
@@ -40,7 +41,7 @@ namespace SongIsland
 
         public static void ResetLook()
         {
-            Design = 0; Translucent = true; GlassLevel = 2; Background = 0; AccentFromArt = true; PeekOnSong = true;
+            Design = 0; Translucent = true; GlassLevel = 2; Background = 0; AccentFromArt = true; PeekOnSong = true; AlwaysShowName = false;
         }
 
         public static void ResetAll()
@@ -74,6 +75,7 @@ namespace SongIsland
                         case "Background": Background = I(v, Background, 0, 2); break;
                         case "AccentFromArt": AccentFromArt = B(v, AccentFromArt); break;
                         case "PeekOnSong": PeekOnSong = B(v, PeekOnSong); break;
+                        case "AlwaysShowName": AlwaysShowName = B(v, AlwaysShowName); break;
                         case "SrcSpotify": SrcSpotify = B(v, SrcSpotify); break;
                         case "SrcApple": SrcApple = B(v, SrcApple); break;
                         case "SrcBrowsers": SrcBrowsers = B(v, SrcBrowsers); break;
@@ -104,6 +106,7 @@ namespace SongIsland
                     "Background=" + Background,
                     "AccentFromArt=" + F(AccentFromArt),
                     "PeekOnSong=" + F(PeekOnSong),
+                    "AlwaysShowName=" + F(AlwaysShowName),
                     "SrcSpotify=" + F(SrcSpotify),
                     "SrcApple=" + F(SrcApple),
                     "SrcBrowsers=" + F(SrcBrowsers),

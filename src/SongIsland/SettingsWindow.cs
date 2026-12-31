@@ -65,7 +65,9 @@ namespace SongIsland
                 Choice("How see-through", new[] { "Light", "Medium", "Strong" }, () => Settings.GlassLevel - 1, i => { Settings.GlassLevel = i + 1; Changed(true); }, () => Settings.Translucent),
                 Choice("Background", new[] { "Black", "Graphite", "Album colors" }, () => Settings.Background, i => { Settings.Background = i; Changed(true); }),
                 Toggle("Album colors on the equalizer and progress bar", null, () => Settings.AccentFromArt, v => { Settings.AccentFromArt = v; Changed(true); }),
-                Toggle("Show the song name when a new song starts", null, () => Settings.PeekOnSong, v => { Settings.PeekOnSong = v; Changed(false); }));
+                Choice("Show the song name", new[] { "Never", "New song", "Always" },
+                    () => Settings.AlwaysShowName ? 2 : Settings.PeekOnSong ? 1 : 0,
+                    i => { Settings.AlwaysShowName = i == 2; Settings.PeekOnSong = i > 0; Changed(false); }));
             page.Children.Add(glass);
 
             // ---- sources

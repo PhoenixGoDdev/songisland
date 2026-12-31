@@ -454,7 +454,7 @@ namespace SongIsland
             bool hovered = hover && (now - hoverSince).TotalMilliseconds >= 110;
             bool lingering = mode == Mode.Card && !hover && (now - leaveAt).TotalMilliseconds < 450;
             if (hovered || lingering) return Mode.Card;
-            return now < peekUntil ? Mode.Peek : Mode.Compact;
+            return Settings.AlwaysShowName || now < peekUntil ? Mode.Peek : Mode.Compact;
         }
 
         void SetMode(Mode m)
