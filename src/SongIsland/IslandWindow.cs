@@ -62,7 +62,7 @@ namespace SongIsland
 
         readonly Border barArt, cardArt, barEq, seekTrack, seekFill;
         readonly Grid pill, content, bar, card, seekHit;
-        readonly Path shapeFill, shapeLine;
+        readonly Path shapeFill;
         readonly StackPanel barText;
         readonly TextBlock barTitle, barArtist, cardTitle, cardArtist, timeL, timeR, barNote, cardNote;
         readonly Button prevBtn, playBtn, nextBtn, closeBtn;
@@ -95,7 +95,7 @@ namespace SongIsland
             win = (Window)XamlReader.Parse(Xaml.Island);
             T F<T>(string name) where T : class => (T)win.FindName(name);
 
-            pill = F<Grid>("Pill"); content = F<Grid>("Content"); shapeFill = F<Path>("ShapeFill"); shapeLine = F<Path>("ShapeLine");
+            pill = F<Grid>("Pill"); content = F<Grid>("Content"); shapeFill = F<Path>("ShapeFill");
             barArt = F<Border>("BarArt"); cardArt = F<Border>("CardArt"); barEq = F<Border>("BarEq");
             seekTrack = F<Border>("SeekTrack"); seekFill = F<Border>("SeekFill");
             bar = F<Grid>("Bar"); card = F<Grid>("Card"); seekHit = F<Grid>("SeekHit"); barText = F<StackPanel>("BarText");
@@ -534,8 +534,7 @@ namespace SongIsland
             double rt = attached ? 0 : r;                    // floating designs are rounded on top too
             pill.Width = w + 2 * f; pill.Height = h;
             content.Margin = new Thickness(f, 0, f, 0);
-            shapeFill.Data = MakeShape(w, h, r, f, rt, true);
-            shapeLine.Data = design == 0 ? null : MakeShape(w, h, r, f, rt, false);     // Notch has no outline
+            shapeFill.Data = MakeShape(w, h, r, f, rt);
 
             double c = Clamp01(sCard.X), t = Clamp01(sText.X);
             card.Opacity = c;
@@ -553,11 +552,11 @@ namespace SongIsland
         }
 
         /// <summary>
-        /// The island outline. The body is f..f+w wide and h tall. f = width of the concave curve into the screen edge (0 = none),
+        /// The island shape. The body is f..f+w wide and h tall. f = width of the concave curve into the screen edge (0 = none),
         /// r = bottom corner radius, rt = top corner radius (0 = flat, for designs that hang from the edge).
-        /// closed = the filled body (it bleeds slightly above the screen edge); otherwise just the outline to stroke.
+        /// An attached body bleeds slightly above the screen edge.
         /// </summary>
-        internal static StreamGeometry MakeShape(double w, double h, double r, double f, double rt, bool closed)
+        internal static StreamGeometry MakeShape(double w, double h, double r, double f, double rt)
         {
             var g = new StreamGeometry();
             using (var c = g.Open())
@@ -568,10 +567,10 @@ namespace SongIsland
 
                 if (f > 0)
                 {
-                    c.BeginFigure(new Point(0, 0), closed, closed);
+                    c.BeginFigure(new Point(0, 0), true, true);
                     c.ArcTo(new Point(f, f), new Size(f, f), 0, false, SweepDirection.Clockwise, true, true);                // concave curve, left
                 }
-                else c.BeginFigure(new Point(0, topY), closed, closed || floating);
+                else c.BeginFigure(new Point(0, topY), true, true);
 
                 c.LineTo(new Point(f, h - r), true, true);
                 c.ArcTo(new Point(f + r, h), new Size(r, r), 0, false, SweepDirection.Counterclockwise, true, true);         // bottom-left
@@ -588,7 +587,7 @@ namespace SongIsland
                     c.ArcTo(new Point(0, rt), new Size(rt, rt), 0, false, SweepDirection.Counterclockwise, true, true);         // top-left
                 }
 
-                if (closed && !floating)
+                if (!floating)
                 {
                     c.LineTo(new Point(right, -3), false, false);
                     c.LineTo(new Point(0, -3), false, false);

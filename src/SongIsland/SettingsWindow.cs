@@ -243,9 +243,8 @@ namespace SongIsland
             double f = design == 0 ? 7 : 0, rt = design >= 2 ? r : 0, gap = design >= 2 ? 7 : 0;
             var shape = new Path
             {
-                Data = IslandWindow.MakeShape(w, h, r, f, rt, true),
+                Data = IslandWindow.MakeShape(w, h, r, f, rt),
                 Fill = Brushes.Black,
-                Stroke = design == 0 ? null : new SolidColorBrush(Color.FromArgb(0x55, 255, 255, 255)), StrokeThickness = 0.8,
             };
             Canvas.SetLeft(shape, (cw - (w + 2 * f)) / 2); Canvas.SetTop(shape, gap);
             screen.Children.Add(shape);

@@ -49,7 +49,6 @@ namespace SongIsland
           </LinearGradientBrush>
         </Path.Fill>
       </Path>
-      <Path x:Name="ShapeLine" Stroke="#38FFFFFF" StrokeThickness="1" IsHitTestVisible="False"/>
       <Grid x:Name="Content" ClipToBounds="True">
 
         <!-- small face: cover on the left, equalizer on the right, title and artist when it "peeks" -->
